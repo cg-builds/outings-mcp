@@ -1,0 +1,456 @@
+{
+  "today": "2026-12-18",
+  "system": "You help a parent in New York's Hudson Valley find kids and family events. Today is Friday, December 18, 2026. Use the tools to look events up instead of guessing.",
+  "tasks": [
+    {
+      "id": "tomorrow-town",
+      "user": "What kids events are on in Poughkeepsie tomorrow?",
+      "accept": [
+        "outings_list_events"
+      ],
+      "checks": [
+        {
+          "arg": "start",
+          "equals": "2026-12-19"
+        },
+        {
+          "arg": "end",
+          "equals": "2026-12-19"
+        },
+        {
+          "arg": "town",
+          "equals": "Poughkeepsie"
+        }
+      ],
+      "forbid": [
+        "kid_age_months",
+        "setting",
+        "free_only"
+      ]
+    },
+    {
+      "id": "this-weekend",
+      "user": "Anything fun for the kids this weekend?",
+      "accept": [
+        "outings_list_events"
+      ],
+      "checks": [
+        {
+          "arg": "start",
+          "matches": "^2026-12-(18|19)$"
+        },
+        {
+          "arg": "end",
+          "equals": "2026-12-20"
+        }
+      ],
+      "forbid": [
+        "town",
+        "kid_age_months",
+        "setting",
+        "free_only"
+      ]
+    },
+    {
+      "id": "age-years",
+      "user": "My son just turned 3. What's good for him this weekend?",
+      "accept": [
+        "outings_list_events"
+      ],
+      "checks": [
+        {
+          "arg": "start",
+          "matches": "^2026-12-(18|19)$"
+        },
+        {
+          "arg": "end",
+          "equals": "2026-12-20"
+        },
+        {
+          "arg": "kid_age_months",
+          "equals": 36
+        }
+      ],
+      "forbid": [
+        "town",
+        "setting",
+        "free_only"
+      ]
+    },
+    {
+      "id": "rainy-indoor",
+      "user": "It's supposed to rain tomorrow. Any indoor things for a 20 month old?",
+      "accept": [
+        "outings_list_events"
+      ],
+      "checks": [
+        {
+          "arg": "start",
+          "equals": "2026-12-19"
+        },
+        {
+          "arg": "end",
+          "equals": "2026-12-19"
+        },
+        {
+          "arg": "kid_age_months",
+          "equals": 20
+        },
+        {
+          "arg": "setting",
+          "equals": "indoor"
+        }
+      ],
+      "forbid": [
+        "town",
+        "free_only"
+      ]
+    },
+    {
+      "id": "town-and-age",
+      "user": "Things to do in Hyde Park tomorrow with a 2 year old",
+      "accept": [
+        "outings_list_events"
+      ],
+      "checks": [
+        {
+          "arg": "start",
+          "equals": "2026-12-19"
+        },
+        {
+          "arg": "end",
+          "equals": "2026-12-19"
+        },
+        {
+          "arg": "town",
+          "equals": "Hyde Park"
+        },
+        {
+          "arg": "kid_age_months",
+          "equals": 24
+        }
+      ],
+      "forbid": [
+        "setting",
+        "free_only"
+      ]
+    },
+    {
+      "id": "free-indoor",
+      "user": "Free indoor events this weekend, please.",
+      "accept": [
+        "outings_list_events"
+      ],
+      "checks": [
+        {
+          "arg": "start",
+          "matches": "^2026-12-(18|19)$"
+        },
+        {
+          "arg": "end",
+          "equals": "2026-12-20"
+        },
+        {
+          "arg": "setting",
+          "equals": "indoor"
+        },
+        {
+          "arg": "free_only",
+          "equals": true
+        }
+      ],
+      "forbid": [
+        "town",
+        "kid_age_months"
+      ]
+    },
+    {
+      "id": "free-next-week",
+      "user": "Are there any free events next week?",
+      "accept": [
+        "outings_list_events"
+      ],
+      "checks": [
+        {
+          "arg": "start",
+          "matches": "^2026-12-(20|21)$"
+        },
+        {
+          "arg": "end",
+          "matches": "^2026-12-(25|26|27)$"
+        },
+        {
+          "arg": "free_only",
+          "equals": true
+        }
+      ],
+      "forbid": [
+        "town",
+        "kid_age_months",
+        "setting"
+      ]
+    },
+    {
+      "id": "christmas-eve",
+      "user": "What can I do with my 5 year old on Christmas Eve?",
+      "accept": [
+        "outings_list_events"
+      ],
+      "checks": [
+        {
+          "arg": "start",
+          "equals": "2026-12-24"
+        },
+        {
+          "arg": "end",
+          "equals": "2026-12-24"
+        },
+        {
+          "arg": "kid_age_months",
+          "equals": 60
+        }
+      ],
+      "forbid": [
+        "town",
+        "setting",
+        "free_only"
+      ]
+    },
+    {
+      "id": "new-years-eve",
+      "user": "Family events in Rhinebeck on New Year's Eve?",
+      "accept": [
+        "outings_list_events"
+      ],
+      "checks": [
+        {
+          "arg": "start",
+          "equals": "2026-12-31"
+        },
+        {
+          "arg": "end",
+          "equals": "2026-12-31"
+        },
+        {
+          "arg": "town",
+          "equals": "Rhinebeck"
+        }
+      ],
+      "forbid": [
+        "kid_age_months",
+        "setting",
+        "free_only"
+      ]
+    },
+    {
+      "id": "rest-of-month",
+      "user": "Show me outdoor stuff for kids for the rest of the month.",
+      "accept": [
+        "outings_list_events"
+      ],
+      "checks": [
+        {
+          "arg": "start",
+          "matches": "^2026-12-(18|19)$"
+        },
+        {
+          "arg": "end",
+          "equals": "2026-12-31"
+        },
+        {
+          "arg": "setting",
+          "equals": "outdoor"
+        }
+      ],
+      "forbid": [
+        "town",
+        "kid_age_months",
+        "free_only"
+      ]
+    },
+    {
+      "id": "next-year-date",
+      "user": "What's on in Kingston on January 9th?",
+      "accept": [
+        "outings_list_events"
+      ],
+      "checks": [
+        {
+          "arg": "start",
+          "equals": "2027-01-09"
+        },
+        {
+          "arg": "end",
+          "equals": "2027-01-09"
+        },
+        {
+          "arg": "town",
+          "equals": "Kingston"
+        }
+      ],
+      "forbid": [
+        "kid_age_months",
+        "setting",
+        "free_only"
+      ]
+    },
+    {
+      "id": "baby-week",
+      "user": "Baby-friendly events in Red Hook the week of January 4. She's 6 months old.",
+      "accept": [
+        "outings_list_events"
+      ],
+      "checks": [
+        {
+          "arg": "start",
+          "equals": "2027-01-04"
+        },
+        {
+          "arg": "end",
+          "matches": "^2027-01-(08|09|10)$"
+        },
+        {
+          "arg": "town",
+          "equals": "Red Hook"
+        },
+        {
+          "arg": "kid_age_months",
+          "equals": 6
+        }
+      ],
+      "forbid": [
+        "setting",
+        "free_only"
+      ]
+    },
+    {
+      "id": "holiday-weekend",
+      "user": "Free things to do with the kids over MLK weekend?",
+      "accept": [
+        "outings_list_events"
+      ],
+      "checks": [
+        {
+          "arg": "start",
+          "matches": "^2027-01-(15|16)$"
+        },
+        {
+          "arg": "end",
+          "equals": "2027-01-18"
+        },
+        {
+          "arg": "free_only",
+          "equals": true
+        }
+      ],
+      "forbid": [
+        "town",
+        "kid_age_months",
+        "setting"
+      ]
+    },
+    {
+      "id": "valentines",
+      "user": "Anything for kids on Valentine's Day?",
+      "accept": [
+        "outings_list_events"
+      ],
+      "checks": [
+        {
+          "arg": "start",
+          "equals": "2027-02-14"
+        },
+        {
+          "arg": "end",
+          "equals": "2027-02-14"
+        }
+      ],
+      "forbid": [
+        "town",
+        "kid_age_months",
+        "setting",
+        "free_only"
+      ]
+    },
+    {
+      "id": "follow-up-by-name",
+      "history": "weekend",
+      "user": "Tell me more about the Clifford event on Saturday.",
+      "accept": [
+        "outings_get_event"
+      ],
+      "checks": [
+        {
+          "arg": "id",
+          "equals": 150
+        }
+      ]
+    },
+    {
+      "id": "follow-up-question",
+      "history": "weekend",
+      "user": "What time does the Family Free Night end?",
+      "accept": [
+        "outings_get_event"
+      ],
+      "checks": [
+        {
+          "arg": "id",
+          "equals": 152
+        }
+      ]
+    },
+    {
+      "id": "follow-up-day",
+      "history": "weekend",
+      "user": "And the Sunday Clifford one, how long does that run?",
+      "accept": [
+        "outings_get_event"
+      ],
+      "checks": [
+        {
+          "arg": "id",
+          "equals": 151
+        }
+      ]
+    }
+  ],
+  "histories": {
+    "weekend": [
+      {
+        "role": "user",
+        "content": "What's on for kids in Poughkeepsie this weekend?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_1",
+            "type": "function",
+            "function": {
+              "name": "outings_list_events",
+              "arguments": "{\"start\":\"2026-12-19\",\"end\":\"2026-12-20\",\"town\":\"Poughkeepsie\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_1",
+        "replay": {
+          "name": "outings_list_events",
+          "arguments": {
+            "start": "2026-12-19",
+            "end": "2026-12-20",
+            "town": "Poughkeepsie"
+          }
+        }
+      },
+      {
+        "role": "assistant",
+        "content": "This weekend in Poughkeepsie: Winter Paw-ty with Clifford on Saturday morning and again on Sunday morning, and Family Free Night on Sunday evening, all at the Mid-Hudson Discovery Museum."
+      }
+    ]
+  }
+}

@@ -1,0 +1,734 @@
+{
+  "label": "qwen3:4b, old schema (Dec 18)",
+  "model": "qwen3:4b",
+  "temperature": 0.6,
+  "runs": 5,
+  "tasks": 17,
+  "today": "2026-12-18",
+  "ranAt": "2026-12-18T21:57:17.556Z",
+  "toolTokens": 376,
+  "total": 85,
+  "passRate": 40,
+  "validCallRate": 97.6,
+  "outcomes": {
+    "PASS": 34,
+    "WRONG_TOOL": 0,
+    "BAD_ARGS": 51,
+    "LEAKED": 0,
+    "NO_CALL": 0,
+    "ERROR": 0
+  },
+  "perTask": {
+    "tomorrow-town": "5/5",
+    "this-weekend": "0/5",
+    "age-years": "0/5",
+    "rainy-indoor": "0/5",
+    "town-and-age": "5/5",
+    "free-indoor": "0/5",
+    "free-next-week": "0/5",
+    "christmas-eve": "0/5",
+    "new-years-eve": "4/5",
+    "rest-of-month": "1/5",
+    "next-year-date": "2/5",
+    "baby-week": "2/5",
+    "holiday-weekend": "0/5",
+    "valentines": "0/5",
+    "follow-up-by-name": "5/5",
+    "follow-up-question": "5/5",
+    "follow-up-day": "5/5"
+  },
+  "medianMs": 10528,
+  "failures": [
+    {
+      "run": 1,
+      "task": "this-weekend",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-19",
+        "end": "2026-12-20",
+        "town": "Poughkeepsie",
+        "kid_age_months": 0
+      },
+      "reason": "added unasked filter: town, kid_age_months",
+      "executed": "ok"
+    },
+    {
+      "run": 1,
+      "task": "age-years",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-19",
+        "end": "2026-12-20",
+        "town": "Poughkeepsie",
+        "kid_age_months": 36,
+        "free_only": true
+      },
+      "reason": "added unasked filter: town, free_only",
+      "executed": "ok"
+    },
+    {
+      "run": 1,
+      "task": "rainy-indoor",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "kid_age_months": 20,
+        "setting": "indoor",
+        "town": "Sleepy Hollow",
+        "start": "2026-12-19",
+        "end": "2027-01-18"
+      },
+      "reason": "end: expected \"2026-12-19\"",
+      "executed": "ok"
+    },
+    {
+      "run": 1,
+      "task": "free-indoor",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-19",
+        "end": "2026-12-20",
+        "free_only": true,
+        "setting": "indoor",
+        "town": "Poughkeepsie"
+      },
+      "reason": "added unasked filter: town",
+      "executed": "ok"
+    },
+    {
+      "run": 1,
+      "task": "free-next-week",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "town": "Poughkeepsie",
+        "start": "2026-12-19",
+        "end": "2026-12-25",
+        "free_only": true
+      },
+      "reason": "start: should match /^2026-12-(20|21)$/",
+      "executed": "ok"
+    },
+    {
+      "run": 1,
+      "task": "christmas-eve",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-24",
+        "end": "2026-12-24",
+        "free_only": true,
+        "kid_age_months": 60,
+        "town": "Poughkeepsie"
+      },
+      "reason": "added unasked filter: town, free_only",
+      "executed": "ok"
+    },
+    {
+      "run": 1,
+      "task": "rest-of-month",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "setting": "outdoor",
+        "town": "Poughkeepsie",
+        "kid_age_months": 0,
+        "start": "2026-12-18",
+        "end": "2026-12-31"
+      },
+      "reason": "added unasked filter: town, kid_age_months",
+      "executed": "ok"
+    },
+    {
+      "run": 1,
+      "task": "baby-week",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "end": "2026-01-10",
+        "town": "Red Hook",
+        "kid_age_months": 6,
+        "start": "2026-01-04"
+      },
+      "reason": "start: expected \"2027-01-04\"",
+      "executed": "ok"
+    },
+    {
+      "run": 1,
+      "task": "holiday-weekend",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "end": "2026-01-19",
+        "free_only": true,
+        "town": "Poughkeepsie",
+        "start": "2026-01-17"
+      },
+      "reason": "start: should match /^2027-01-(15|16)$/",
+      "executed": "ok"
+    },
+    {
+      "run": 1,
+      "task": "valentines",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2027-02-14",
+        "end": "2027-02-14",
+        "town": "Poughkeepsie"
+      },
+      "reason": "added unasked filter: town",
+      "executed": "ok"
+    },
+    {
+      "run": 2,
+      "task": "this-weekend",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-19",
+        "end": "2026-12-20",
+        "town": "Poughkeepsie"
+      },
+      "reason": "added unasked filter: town",
+      "executed": "ok"
+    },
+    {
+      "run": 2,
+      "task": "age-years",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-19",
+        "end": "2026-12-20",
+        "kid_age_months": 36,
+        "town": "Poughkeepsie",
+        "free_only": true
+      },
+      "reason": "added unasked filter: town, free_only",
+      "executed": "ok"
+    },
+    {
+      "run": 2,
+      "task": "rainy-indoor",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-18",
+        "end": "2026-12-19",
+        "free_only": true,
+        "kid_age_months": 20,
+        "setting": "indoor",
+        "town": "Poughkeepsie"
+      },
+      "reason": "start: expected \"2026-12-19\"",
+      "executed": "ok"
+    },
+    {
+      "run": 2,
+      "task": "free-indoor",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "town": "Sleepy Hollow",
+        "start": "2026-12-19",
+        "end": "2026-12-20",
+        "free_only": true,
+        "setting": "indoor"
+      },
+      "reason": "added unasked filter: town",
+      "executed": "ok"
+    },
+    {
+      "run": 2,
+      "task": "free-next-week",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "end": "2026-12-25",
+        "free_only": true,
+        "town": "Poughkeepsie",
+        "start": "2026-12-19"
+      },
+      "reason": "start: should match /^2026-12-(20|21)$/",
+      "executed": "ok"
+    },
+    {
+      "run": 2,
+      "task": "christmas-eve",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-18",
+        "end": "2026-12-24",
+        "free_only": true,
+        "kid_age_months": 60,
+        "setting": "indoor",
+        "town": "Poughkeepsie"
+      },
+      "reason": "start: expected \"2026-12-24\"",
+      "executed": "ok"
+    },
+    {
+      "run": 2,
+      "task": "new-years-eve",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "town": "Rhinebeck",
+        "free_only": true,
+        "kid_age_months": 0,
+        "setting": "indoor",
+        "start": "2026-12-31",
+        "end": "2026-12-31"
+      },
+      "reason": "added unasked filter: kid_age_months, setting, free_only",
+      "executed": "ok"
+    },
+    {
+      "run": 2,
+      "task": "rest-of-month",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-18",
+        "end": "2026-12-31",
+        "free_only": false,
+        "kid_age_months": 0,
+        "setting": "outdoor",
+        "town": "Poughkeepsie"
+      },
+      "reason": "added unasked filter: town, kid_age_months",
+      "executed": "ok"
+    },
+    {
+      "run": 2,
+      "task": "next-year-date",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "kid_age_months": 0,
+        "start": "2026-01-09",
+        "end": "2026-01-09",
+        "town": "Kingston"
+      },
+      "reason": "start: expected \"2027-01-09\"",
+      "executed": "ok"
+    },
+    {
+      "run": 2,
+      "task": "baby-week",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2027-01-04",
+        "end": "2027-01-10",
+        "town": "Red Hook",
+        "kid_age_months": 6,
+        "setting": "indoor"
+      },
+      "reason": "added unasked filter: setting",
+      "executed": "ok"
+    },
+    {
+      "run": 2,
+      "task": "holiday-weekend",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "kid_age_months": 0,
+        "start": "2026-12-18",
+        "end": "2026-12-21",
+        "free_only": true,
+        "town": "Poughkeepsie"
+      },
+      "reason": "start: should match /^2027-01-(15|16)$/",
+      "executed": "ok"
+    },
+    {
+      "run": 2,
+      "task": "valentines",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "town": "Poughkeepsie",
+        "start": "2027-02-14",
+        "end": "2027-02-14"
+      },
+      "reason": "added unasked filter: town",
+      "executed": "ok"
+    },
+    {
+      "run": 3,
+      "task": "this-weekend",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-19",
+        "end": "2026-12-20",
+        "town": "Poughkeepsie",
+        "free_only": true
+      },
+      "reason": "added unasked filter: town, free_only",
+      "executed": "ok"
+    },
+    {
+      "run": 3,
+      "task": "age-years",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "kid_age_months": 36,
+        "setting": "outdoor",
+        "town": "Poughkeepsie",
+        "start": "2026-12-19",
+        "end": "2026-12-20"
+      },
+      "reason": "added unasked filter: town, setting",
+      "executed": "ok"
+    },
+    {
+      "run": 3,
+      "task": "rainy-indoor",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "kid_age_months": 20,
+        "setting": "indoor",
+        "town": "Poughkeepsie",
+        "start": "2026-12-19",
+        "end": "2026-12-22"
+      },
+      "reason": "end: expected \"2026-12-19\"",
+      "executed": "ok"
+    },
+    {
+      "run": 3,
+      "task": "free-indoor",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-19",
+        "end": "2026-12-20",
+        "free_only": true,
+        "setting": "indoor",
+        "town": "Poughkeepsie"
+      },
+      "reason": "added unasked filter: town",
+      "executed": "ok"
+    },
+    {
+      "run": 3,
+      "task": "free-next-week",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "free_only": true,
+        "start": "2026-12-19",
+        "end": "2026-12-25"
+      },
+      "reason": "start: should match /^2026-12-(20|21)$/",
+      "executed": "ok"
+    },
+    {
+      "run": 3,
+      "task": "christmas-eve",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-24",
+        "end": "2026-12-24",
+        "free_only": true,
+        "kid_age_months": 60,
+        "setting": "outdoor",
+        "town": "Poughkeepsie"
+      },
+      "reason": "added unasked filter: town, setting, free_only",
+      "executed": "ok"
+    },
+    {
+      "run": 3,
+      "task": "rest-of-month",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-18",
+        "end": "2026-12-31",
+        "setting": "outdoor",
+        "town": "Poughkeepsie"
+      },
+      "reason": "added unasked filter: town",
+      "executed": "ok"
+    },
+    {
+      "run": 3,
+      "task": "holiday-weekend",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-03-22",
+        "end": "2026-03-26",
+        "free_only": true,
+        "kid_age_months": 0,
+        "setting": "outdoor",
+        "town": "Poughkeepsie"
+      },
+      "reason": "start: should match /^2027-01-(15|16)$/",
+      "executed": "ok"
+    },
+    {
+      "run": 3,
+      "task": "valentines",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2027-02-14",
+        "end": "2027-03-14",
+        "town": "Poughkeepsie"
+      },
+      "reason": "end: expected \"2027-02-14\"",
+      "executed": "ok"
+    },
+    {
+      "run": 4,
+      "task": "this-weekend",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "end": "2026-12-20",
+        "town": "Poughkeepsie",
+        "free_only": true,
+        "setting": "indoor",
+        "kid_age_months": 6,
+        "start": "2026-12-19"
+      },
+      "reason": "added unasked filter: town, kid_age_months, setting, free_only",
+      "executed": "ok"
+    },
+    {
+      "run": 4,
+      "task": "age-years",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-19",
+        "end": "2026-12-20",
+        "kid_age_months": 36,
+        "town": "Poughkeepsie"
+      },
+      "reason": "added unasked filter: town",
+      "executed": "ok"
+    },
+    {
+      "run": 4,
+      "task": "rainy-indoor",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "kid_age_months": 20,
+        "setting": "indoor",
+        "town": "Poughkeepsie",
+        "start": "2026-12-19",
+        "end": "2026-12-19"
+      },
+      "reason": "added unasked filter: town",
+      "executed": "ok"
+    },
+    {
+      "run": 4,
+      "task": "free-indoor",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-19",
+        "end": "2026-12-20",
+        "free_only": true,
+        "setting": "indoor",
+        "town": "Poughkeepsie"
+      },
+      "reason": "added unasked filter: town",
+      "executed": "ok"
+    },
+    {
+      "run": 4,
+      "task": "free-next-week",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-19",
+        "end": "2026-12-25",
+        "free_only": true
+      },
+      "reason": "start: should match /^2026-12-(20|21)$/",
+      "executed": "ok"
+    },
+    {
+      "run": 4,
+      "task": "christmas-eve",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "town": "Poughkeepsie",
+        "free_only": true,
+        "start": "2026-12-24",
+        "end": "2026-12-24",
+        "kid_age_months": 60,
+        "setting": "indoor"
+      },
+      "reason": "added unasked filter: town, setting, free_only",
+      "executed": "ok"
+    },
+    {
+      "run": 4,
+      "task": "next-year-date",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-01-09",
+        "end": "2026-01-09",
+        "town": "Kingston"
+      },
+      "reason": "start: expected \"2027-01-09\"",
+      "executed": "ok"
+    },
+    {
+      "run": 4,
+      "task": "baby-week",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "town": "Red Hook",
+        "kid_age_months": 6,
+        "start": "2026-01-04",
+        "end": "2026-01-10"
+      },
+      "reason": "start: expected \"2027-01-04\"",
+      "executed": "ok"
+    },
+    {
+      "run": 4,
+      "task": "holiday-weekend",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-01-18",
+        "end": "2026-01-20",
+        "free_only": true,
+        "town": "Poughkeepsie",
+        "setting": "indoor"
+      },
+      "reason": "start: should match /^2027-01-(15|16)$/",
+      "executed": "ok"
+    },
+    {
+      "run": 4,
+      "task": "valentines",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "end": "2027-02-14",
+        "town": "Poughkeepsie",
+        "start": "2027-02-14"
+      },
+      "reason": "added unasked filter: town",
+      "executed": "ok"
+    },
+    {
+      "run": 5,
+      "task": "this-weekend",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "end": "2026-12-20",
+        "free_only": true,
+        "kid_age_months": 0,
+        "setting": "indoor",
+        "town": "Poughkeepsie",
+        "start": "2026-12-19"
+      },
+      "reason": "added unasked filter: town, kid_age_months, setting, free_only",
+      "executed": "ok"
+    },
+    {
+      "run": 5,
+      "task": "age-years",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-19",
+        "end": "2026-12-20",
+        "kid_age_months": 36,
+        "town": "Sleepy Hollow",
+        "free_only": true
+      },
+      "reason": "added unasked filter: town, free_only",
+      "executed": "ok"
+    },
+    {
+      "run": 5,
+      "task": "rainy-indoor",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-19",
+        "end": "2026-12-19",
+        "kid_age_months": 20,
+        "setting": "indoor",
+        "town": "Poughkeepsie"
+      },
+      "reason": "added unasked filter: town",
+      "executed": "ok"
+    },
+    {
+      "run": 5,
+      "task": "free-indoor",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "town": "Poughkeepsie",
+        "start": "2026-12-19",
+        "end": "2026-12-20",
+        "free_only": true,
+        "setting": "indoor"
+      },
+      "reason": "added unasked filter: town",
+      "executed": "ok"
+    },
+    {
+      "run": 5,
+      "task": "free-next-week",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "free_only": true,
+        "town": "Poughkeepsie",
+        "start": "2026-12-19",
+        "end": "2026-12-25"
+      },
+      "reason": "start: should match /^2026-12-(20|21)$/",
+      "executed": "ok"
+    },
+    {
+      "run": 5,
+      "task": "christmas-eve",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "free_only": true,
+        "kid_age_months": 60,
+        "setting": "indoor",
+        "town": "Poughkeepsie",
+        "start": "2026-12-24",
+        "end": "2026-12-24"
+      },
+      "reason": "added unasked filter: town, setting, free_only",
+      "executed": "ok"
+    },
+    {
+      "run": 5,
+      "task": "rest-of-month",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-18",
+        "end": "2026-12-31",
+        "setting": "outdoor",
+        "town": "Poughkeepsie"
+      },
+      "reason": "added unasked filter: town",
+      "executed": "ok"
+    },
+    {
+      "run": 5,
+      "task": "next-year-date",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-18",
+        "end": "2027-01-18",
+        "town": "Kingston"
+      },
+      "reason": "start: expected \"2027-01-09\"",
+      "executed": "error: Invalid arguments: ask for at most 31 days at a time."
+    },
+    {
+      "run": 5,
+      "task": "holiday-weekend",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-18",
+        "end": "2027-01-18",
+        "free_only": true,
+        "town": "Poughkeepsie"
+      },
+      "reason": "start: should match /^2027-01-(15|16)$/",
+      "executed": "error: Invalid arguments: ask for at most 31 days at a time."
+    },
+    {
+      "run": 5,
+      "task": "valentines",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-02-14",
+        "end": "2026-02-14",
+        "town": "Poughkeepsie"
+      },
+      "reason": "start: expected \"2027-02-14\"",
+      "executed": "ok"
+    }
+  ]
+}

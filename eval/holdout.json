@@ -1,0 +1,296 @@
+{
+  "today": "2026-12-18",
+  "note": "Held-out tasks: written once on 2026-12-22 and never used to tune the tool schema. Same system prompt and today as tasks.json.",
+  "system": "You help a parent in New York's Hudson Valley find kids and family events. Today is Friday, December 18, 2026. Use the tools to look events up instead of guessing.",
+  "tasks": [
+    {
+      "id": "sunday",
+      "user": "Anything happening Sunday?",
+      "accept": [
+        "outings_list_events"
+      ],
+      "checks": [
+        {
+          "arg": "start",
+          "equals": "2026-12-20"
+        },
+        {
+          "arg": "end",
+          "equals": "2026-12-20"
+        }
+      ],
+      "forbid": [
+        "town",
+        "kid_age_months",
+        "setting",
+        "free_only"
+      ]
+    },
+    {
+      "id": "day-after-christmas",
+      "user": "What's on the day after Christmas for a 4 year old?",
+      "accept": [
+        "outings_list_events"
+      ],
+      "checks": [
+        {
+          "arg": "start",
+          "equals": "2026-12-26"
+        },
+        {
+          "arg": "end",
+          "equals": "2026-12-26"
+        },
+        {
+          "arg": "kid_age_months",
+          "equals": 48
+        }
+      ],
+      "forbid": [
+        "town",
+        "setting",
+        "free_only"
+      ]
+    },
+    {
+      "id": "indoor-on-date",
+      "user": "Indoor activities for my 18 month old on December 29",
+      "accept": [
+        "outings_list_events"
+      ],
+      "checks": [
+        {
+          "arg": "start",
+          "equals": "2026-12-29"
+        },
+        {
+          "arg": "end",
+          "equals": "2026-12-29"
+        },
+        {
+          "arg": "kid_age_months",
+          "equals": 18
+        },
+        {
+          "arg": "setting",
+          "equals": "indoor"
+        }
+      ],
+      "forbid": [
+        "town",
+        "free_only"
+      ]
+    },
+    {
+      "id": "free-new-years-day",
+      "user": "Free things to do in Poughkeepsie on New Year's Day",
+      "accept": [
+        "outings_list_events"
+      ],
+      "checks": [
+        {
+          "arg": "start",
+          "equals": "2027-01-01"
+        },
+        {
+          "arg": "end",
+          "equals": "2027-01-01"
+        },
+        {
+          "arg": "town",
+          "equals": "Poughkeepsie"
+        },
+        {
+          "arg": "free_only",
+          "equals": true
+        }
+      ],
+      "forbid": [
+        "kid_age_months",
+        "setting"
+      ]
+    },
+    {
+      "id": "between-holidays",
+      "user": "Events for a 7 year old between Christmas and New Year's",
+      "accept": [
+        "outings_list_events"
+      ],
+      "checks": [
+        {
+          "arg": "start",
+          "matches": "^2026-12-(25|26)$"
+        },
+        {
+          "arg": "end",
+          "matches": "^(2026-12-(30|31)|2027-01-01)$"
+        },
+        {
+          "arg": "kid_age_months",
+          "equals": 84
+        }
+      ],
+      "forbid": [
+        "town",
+        "setting",
+        "free_only"
+      ]
+    },
+    {
+      "id": "january-2nd-town",
+      "user": "What's on in Rhinebeck on Saturday, January 2nd?",
+      "accept": [
+        "outings_list_events"
+      ],
+      "checks": [
+        {
+          "arg": "start",
+          "equals": "2027-01-02"
+        },
+        {
+          "arg": "end",
+          "equals": "2027-01-02"
+        },
+        {
+          "arg": "town",
+          "equals": "Rhinebeck"
+        }
+      ],
+      "forbid": [
+        "kid_age_months",
+        "setting",
+        "free_only"
+      ]
+    },
+    {
+      "id": "first-weekend-january",
+      "user": "Anything for kids the first weekend of January?",
+      "accept": [
+        "outings_list_events"
+      ],
+      "checks": [
+        {
+          "arg": "start",
+          "equals": "2027-01-02"
+        },
+        {
+          "arg": "end",
+          "equals": "2027-01-03"
+        }
+      ],
+      "forbid": [
+        "town",
+        "kid_age_months",
+        "setting",
+        "free_only"
+      ]
+    },
+    {
+      "id": "outdoor-february",
+      "user": "Any outdoor events on February 20?",
+      "accept": [
+        "outings_list_events"
+      ],
+      "checks": [
+        {
+          "arg": "start",
+          "equals": "2027-02-20"
+        },
+        {
+          "arg": "end",
+          "equals": "2027-02-20"
+        },
+        {
+          "arg": "setting",
+          "equals": "outdoor"
+        }
+      ],
+      "forbid": [
+        "town",
+        "kid_age_months",
+        "free_only"
+      ]
+    },
+    {
+      "id": "monday-twins",
+      "user": "My twins are 4. Anything indoor on Monday?",
+      "accept": [
+        "outings_list_events"
+      ],
+      "checks": [
+        {
+          "arg": "start",
+          "equals": "2026-12-21"
+        },
+        {
+          "arg": "end",
+          "equals": "2026-12-21"
+        },
+        {
+          "arg": "kid_age_months",
+          "equals": 48
+        },
+        {
+          "arg": "setting",
+          "equals": "indoor"
+        }
+      ],
+      "forbid": [
+        "town",
+        "free_only"
+      ]
+    },
+    {
+      "id": "follow-up-cost",
+      "user": "Is the Saturday Clifford event free?",
+      "accept": [
+        "outings_get_event"
+      ],
+      "checks": [
+        {
+          "arg": "id",
+          "equals": 150
+        }
+      ],
+      "history": "weekend"
+    }
+  ],
+  "histories": {
+    "weekend": [
+      {
+        "role": "user",
+        "content": "What's on for kids in Poughkeepsie this weekend?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_1",
+            "type": "function",
+            "function": {
+              "name": "outings_list_events",
+              "arguments": "{\"start\":\"2026-12-19\",\"end\":\"2026-12-20\",\"town\":\"Poughkeepsie\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_1",
+        "replay": {
+          "name": "outings_list_events",
+          "arguments": {
+            "start": "2026-12-19",
+            "end": "2026-12-20",
+            "town": "Poughkeepsie"
+          }
+        }
+      },
+      {
+        "role": "assistant",
+        "content": "This weekend in Poughkeepsie: Winter Paw-ty with Clifford on Saturday morning and again on Sunday morning, and Family Free Night on Sunday evening, all at the Mid-Hudson Discovery Museum."
+      }
+    ]
+  }
+}

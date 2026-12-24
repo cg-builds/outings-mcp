@@ -1,0 +1,282 @@
+{
+  "label": "qwen3:4b, date hints (deployed)",
+  "model": "qwen3:4b",
+  "taskSet": "holdout",
+  "temperature": 0.6,
+  "runs": 5,
+  "tasks": 10,
+  "today": "2026-12-18",
+  "ranAt": "2026-12-22T18:37:33.427Z",
+  "toolTokens": 610,
+  "total": 50,
+  "passRate": 72,
+  "validCallRate": 90,
+  "outcomes": {
+    "PASS": 36,
+    "WRONG_TOOL": 0,
+    "BAD_ARGS": 14,
+    "LEAKED": 0,
+    "NO_CALL": 0,
+    "ERROR": 0
+  },
+  "perTask": {
+    "sunday": "5/5",
+    "day-after-christmas": "5/5",
+    "indoor-on-date": "5/5",
+    "free-new-years-day": "5/5",
+    "between-holidays": "2/5",
+    "january-2nd-town": "4/5",
+    "first-weekend-january": "1/5",
+    "outdoor-february": "1/5",
+    "monday-twins": "3/5",
+    "follow-up-cost": "5/5"
+  },
+  "retried": 5,
+  "passAfterRetry": 41,
+  "passAfterRetryRate": 82,
+  "perTaskAfterRetry": {
+    "sunday": "5/5",
+    "day-after-christmas": "5/5",
+    "indoor-on-date": "5/5",
+    "free-new-years-day": "5/5",
+    "between-holidays": "2/5",
+    "january-2nd-town": "5/5",
+    "first-weekend-january": "1/5",
+    "outdoor-february": "5/5",
+    "monday-twins": "3/5",
+    "follow-up-cost": "5/5"
+  },
+  "medianMs": 7654,
+  "failures": [
+    {
+      "run": 1,
+      "task": "between-holidays",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "kid_age_months": 84,
+        "start": "2026-12-24",
+        "end": "2027-01-01"
+      },
+      "reason": "start: should match /^2026-12-(25|26)$/",
+      "executed": "ok",
+      "retry": null
+    },
+    {
+      "run": 2,
+      "task": "first-weekend-january",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2027-01-01",
+        "end": "2027-01-02"
+      },
+      "reason": "start: expected \"2027-01-02\"",
+      "executed": "ok",
+      "retry": null
+    },
+    {
+      "run": 2,
+      "task": "outdoor-february",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-02-20",
+        "end": "2026-02-20",
+        "setting": "outdoor"
+      },
+      "reason": "start: expected \"2027-02-20\"",
+      "executed": "error: Invalid arguments: \"start\" 2026-02-20 is before today, 2026-12-18; a date with no year is the next one, 2027-02-20.",
+      "retry": {
+        "outcome": "PASS",
+        "args": {
+          "setting": "outdoor",
+          "start": "2027-02-20",
+          "end": "2027-02-20"
+        },
+        "reason": null,
+        "executed": "ok",
+        "ms": 5110
+      }
+    },
+    {
+      "run": 3,
+      "task": "between-holidays",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "end": "2026-12-31",
+        "kid_age_months": 84,
+        "start": "2026-12-24"
+      },
+      "reason": "start: should match /^2026-12-(25|26)$/",
+      "executed": "ok",
+      "retry": null
+    },
+    {
+      "run": 3,
+      "task": "january-2nd-town",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-01-02",
+        "end": "2026-01-02",
+        "town": "Rhinebeck"
+      },
+      "reason": "start: expected \"2027-01-02\"",
+      "executed": "error: Invalid arguments: \"start\" 2026-01-02 is before today, 2026-12-18; a date with no year is the next one, 2027-01-02.",
+      "retry": {
+        "outcome": "PASS",
+        "args": {
+          "town": "Rhinebeck",
+          "end": "2027-01-02",
+          "start": "2027-01-02"
+        },
+        "reason": null,
+        "executed": "ok",
+        "ms": 4339
+      }
+    },
+    {
+      "run": 3,
+      "task": "first-weekend-january",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2027-01-01",
+        "end": "2027-01-02"
+      },
+      "reason": "start: expected \"2027-01-02\"",
+      "executed": "ok",
+      "retry": null
+    },
+    {
+      "run": 3,
+      "task": "outdoor-february",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-02-20",
+        "end": "2026-02-20",
+        "setting": "outdoor"
+      },
+      "reason": "start: expected \"2027-02-20\"",
+      "executed": "error: Invalid arguments: \"start\" 2026-02-20 is before today, 2026-12-18; a date with no year is the next one, 2027-02-20.",
+      "retry": {
+        "outcome": "PASS",
+        "args": {
+          "start": "2027-02-20",
+          "end": "2027-02-20",
+          "setting": "outdoor"
+        },
+        "reason": null,
+        "executed": "ok",
+        "ms": 5891
+      }
+    },
+    {
+      "run": 4,
+      "task": "first-weekend-january",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2027-01-07",
+        "end": "2027-01-08"
+      },
+      "reason": "start: expected \"2027-01-02\"",
+      "executed": "ok",
+      "retry": null
+    },
+    {
+      "run": 4,
+      "task": "outdoor-february",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-02-20",
+        "end": "2026-02-20",
+        "setting": "outdoor"
+      },
+      "reason": "start: expected \"2027-02-20\"",
+      "executed": "error: Invalid arguments: \"start\" 2026-02-20 is before today, 2026-12-18; a date with no year is the next one, 2027-02-20.",
+      "retry": {
+        "outcome": "PASS",
+        "args": {
+          "end": "2027-02-20",
+          "setting": "outdoor",
+          "start": "2027-02-20"
+        },
+        "reason": null,
+        "executed": "ok",
+        "ms": 3497
+      }
+    },
+    {
+      "run": 4,
+      "task": "monday-twins",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-20",
+        "end": "2026-12-20",
+        "setting": "indoor",
+        "kid_age_months": 48
+      },
+      "reason": "start: expected \"2026-12-21\"",
+      "executed": "ok",
+      "retry": null
+    },
+    {
+      "run": 5,
+      "task": "between-holidays",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-24",
+        "end": "2026-12-31",
+        "kid_age_months": 84
+      },
+      "reason": "start: should match /^2026-12-(25|26)$/",
+      "executed": "ok",
+      "retry": null
+    },
+    {
+      "run": 5,
+      "task": "first-weekend-january",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "end": "2027-01-02",
+        "start": "2027-01-01"
+      },
+      "reason": "start: expected \"2027-01-02\"",
+      "executed": "ok",
+      "retry": null
+    },
+    {
+      "run": 5,
+      "task": "outdoor-february",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-02-20",
+        "end": "2026-02-20",
+        "setting": "outdoor"
+      },
+      "reason": "start: expected \"2027-02-20\"",
+      "executed": "error: Invalid arguments: \"start\" 2026-02-20 is before today, 2026-12-18; a date with no year is the next one, 2027-02-20.",
+      "retry": {
+        "outcome": "PASS",
+        "args": {
+          "end": "2027-02-20",
+          "setting": "outdoor",
+          "start": "2027-02-20"
+        },
+        "reason": null,
+        "executed": "ok",
+        "ms": 5384
+      }
+    },
+    {
+      "run": 5,
+      "task": "monday-twins",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "setting": "indoor",
+        "kid_age_months": 48,
+        "start": "2026-12-20",
+        "end": "2026-12-20"
+      },
+      "reason": "start: expected \"2026-12-21\"",
+      "executed": "ok",
+      "retry": null
+    }
+  ]
+}

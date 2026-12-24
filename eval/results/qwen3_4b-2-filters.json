@@ -1,0 +1,324 @@
+{
+  "label": "qwen3:4b, filter rules (a6f5b1c)",
+  "model": "qwen3:4b",
+  "temperature": 0.6,
+  "runs": 5,
+  "tasks": 17,
+  "today": "2026-12-18",
+  "ranAt": "2026-12-22T17:13:06.230Z",
+  "toolTokens": 402,
+  "total": 85,
+  "passRate": 72.9,
+  "validCallRate": 89.4,
+  "outcomes": {
+    "PASS": 62,
+    "WRONG_TOOL": 0,
+    "BAD_ARGS": 22,
+    "LEAKED": 0,
+    "NO_CALL": 1,
+    "ERROR": 0
+  },
+  "perTask": {
+    "tomorrow-town": "5/5",
+    "this-weekend": "5/5",
+    "age-years": "5/5",
+    "rainy-indoor": "0/5",
+    "town-and-age": "5/5",
+    "free-indoor": "5/5",
+    "free-next-week": "0/5",
+    "christmas-eve": "5/5",
+    "new-years-eve": "2/5",
+    "rest-of-month": "5/5",
+    "next-year-date": "5/5",
+    "baby-week": "3/5",
+    "holiday-weekend": "0/5",
+    "valentines": "2/5",
+    "follow-up-by-name": "5/5",
+    "follow-up-question": "5/5",
+    "follow-up-day": "5/5"
+  },
+  "medianMs": 6964,
+  "failures": [
+    {
+      "run": 1,
+      "task": "rainy-indoor",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-19",
+        "end": "2026-12-29",
+        "setting": "indoor",
+        "kid_age_months": 20
+      },
+      "reason": "end: expected \"2026-12-19\"",
+      "executed": "ok"
+    },
+    {
+      "run": 1,
+      "task": "free-next-week",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "free_only": true,
+        "start": "2026-12-19",
+        "end": "2026-12-25"
+      },
+      "reason": "start: should match /^2026-12-(20|21)$/",
+      "executed": "ok"
+    },
+    {
+      "run": 1,
+      "task": "new-years-eve",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-18",
+        "end": "2026-12-31",
+        "town": "Rhinebeck"
+      },
+      "reason": "start: expected \"2026-12-31\"",
+      "executed": "ok"
+    },
+    {
+      "run": 1,
+      "task": "baby-week",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "town": "Red Hook",
+        "kid_age_months": 6,
+        "start": "2026-01-04",
+        "end": "2026-01-10"
+      },
+      "reason": "start: expected \"2027-01-04\"",
+      "executed": "error: Invalid arguments: \"start\" 2026-01-04 is before today, 2026-12-18; a date with no year is the next one, 2027-01-04."
+    },
+    {
+      "run": 1,
+      "task": "holiday-weekend",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "free_only": true,
+        "start": "2026-12-18",
+        "end": "2026-12-20"
+      },
+      "reason": "start: should match /^2027-01-(15|16)$/",
+      "executed": "ok"
+    },
+    {
+      "run": 1,
+      "task": "valentines",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-18",
+        "end": "2027-01-18"
+      },
+      "reason": "start: expected \"2027-02-14\"",
+      "executed": "error: Invalid arguments: ask for at most 31 days at a time."
+    },
+    {
+      "run": 2,
+      "task": "rainy-indoor",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-18",
+        "end": "2027-01-18",
+        "kid_age_months": 20,
+        "setting": "indoor"
+      },
+      "reason": "start: expected \"2026-12-19\"",
+      "executed": "error: Invalid arguments: ask for at most 31 days at a time."
+    },
+    {
+      "run": 2,
+      "task": "free-next-week",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-19",
+        "end": "2026-12-25",
+        "free_only": true
+      },
+      "reason": "start: should match /^2026-12-(20|21)$/",
+      "executed": "ok"
+    },
+    {
+      "run": 2,
+      "task": "holiday-weekend",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-18",
+        "end": "2027-01-18",
+        "free_only": true
+      },
+      "reason": "start: should match /^2027-01-(15|16)$/",
+      "executed": "error: Invalid arguments: ask for at most 31 days at a time."
+    },
+    {
+      "run": 3,
+      "task": "rainy-indoor",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "setting": "indoor",
+        "start": "2026-12-18",
+        "end": "2027-01-18",
+        "kid_age_months": 20
+      },
+      "reason": "start: expected \"2026-12-19\"",
+      "executed": "error: Invalid arguments: ask for at most 31 days at a time."
+    },
+    {
+      "run": 3,
+      "task": "free-next-week",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-18",
+        "end": "2026-12-25",
+        "free_only": true
+      },
+      "reason": "start: should match /^2026-12-(20|21)$/",
+      "executed": "ok"
+    },
+    {
+      "run": 3,
+      "task": "baby-week",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "end": "2026-01-10",
+        "town": "Red Hook",
+        "kid_age_months": 6,
+        "start": "2026-01-04"
+      },
+      "reason": "start: expected \"2027-01-04\"",
+      "executed": "error: Invalid arguments: \"start\" 2026-01-04 is before today, 2026-12-18; a date with no year is the next one, 2027-01-04."
+    },
+    {
+      "run": 3,
+      "task": "holiday-weekend",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-18",
+        "end": "2027-01-17",
+        "free_only": true
+      },
+      "reason": "start: should match /^2027-01-(15|16)$/",
+      "executed": "ok"
+    },
+    {
+      "run": 3,
+      "task": "valentines",
+      "outcome": "NO_CALL",
+      "args": null,
+      "reason": null,
+      "executed": null
+    },
+    {
+      "run": 4,
+      "task": "rainy-indoor",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "end": "2026-12-20",
+        "kid_age_months": 20,
+        "setting": "indoor",
+        "start": "2026-12-19"
+      },
+      "reason": "end: expected \"2026-12-19\"",
+      "executed": "ok"
+    },
+    {
+      "run": 4,
+      "task": "free-next-week",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "free_only": true,
+        "start": "2026-12-19",
+        "end": "2026-12-25"
+      },
+      "reason": "start: should match /^2026-12-(20|21)$/",
+      "executed": "ok"
+    },
+    {
+      "run": 4,
+      "task": "new-years-eve",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-18",
+        "end": "2026-12-31",
+        "town": "Rhinebeck"
+      },
+      "reason": "start: expected \"2026-12-31\"",
+      "executed": "ok"
+    },
+    {
+      "run": 4,
+      "task": "holiday-weekend",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "end": "2026-12-21",
+        "free_only": true,
+        "start": "2026-12-18"
+      },
+      "reason": "start: should match /^2027-01-(15|16)$/",
+      "executed": "ok"
+    },
+    {
+      "run": 5,
+      "task": "rainy-indoor",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "setting": "indoor",
+        "start": "2026-12-19",
+        "end": "2026-12-20",
+        "kid_age_months": 20
+      },
+      "reason": "end: expected \"2026-12-19\"",
+      "executed": "ok"
+    },
+    {
+      "run": 5,
+      "task": "free-next-week",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-19",
+        "end": "2026-12-25",
+        "free_only": true
+      },
+      "reason": "start: should match /^2026-12-(20|21)$/",
+      "executed": "ok"
+    },
+    {
+      "run": 5,
+      "task": "new-years-eve",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-18",
+        "end": "2026-12-31",
+        "town": "Rhinebeck"
+      },
+      "reason": "start: expected \"2026-12-31\"",
+      "executed": "ok"
+    },
+    {
+      "run": 5,
+      "task": "holiday-weekend",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-03-20",
+        "end": "2026-03-21",
+        "free_only": true
+      },
+      "reason": "start: should match /^2027-01-(15|16)$/",
+      "executed": "error: Invalid arguments: \"start\" 2026-03-20 is before today, 2026-12-18; a date with no year is the next one, 2027-03-20."
+    },
+    {
+      "run": 5,
+      "task": "valentines",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-18",
+        "end": "2027-02-14",
+        "kid_age_months": null,
+        "setting": null,
+        "free_only": null,
+        "town": null
+      },
+      "reason": "$.kid_age_months: expected integer, got null; $.town: expected string, got null; $.setting: expected string, got null; $.free_only: expected boolean, got null",
+      "executed": "error: Invalid arguments: ask for at most 31 days at a time."
+    }
+  ]
+}
