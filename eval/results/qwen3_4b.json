@@ -1,29 +1,29 @@
 {
-  "label": "qwen3:4b, date hints (deployed)",
+  "label": "qwen3:4b, short hints + year rule + next 7 days (deployed)",
   "model": "qwen3:4b",
   "taskSet": "tasks",
   "temperature": 0.6,
   "runs": 5,
   "tasks": 17,
   "today": "2026-12-18",
-  "ranAt": "2026-12-22T18:30:25.715Z",
-  "toolTokens": 610,
+  "ranAt": "2026-12-25T06:11:00.420Z",
+  "toolTokens": 568,
   "total": 85,
-  "passRate": 92.9,
-  "validCallRate": 98.8,
+  "passRate": 96.5,
+  "validCallRate": 100,
   "outcomes": {
-    "PASS": 79,
+    "PASS": 82,
     "WRONG_TOOL": 0,
-    "BAD_ARGS": 5,
+    "BAD_ARGS": 3,
     "LEAKED": 0,
-    "NO_CALL": 1,
+    "NO_CALL": 0,
     "ERROR": 0
   },
   "perTask": {
     "tomorrow-town": "5/5",
     "this-weekend": "5/5",
     "age-years": "5/5",
-    "rainy-indoor": "0/5",
+    "rainy-indoor": "2/5",
     "town-and-age": "5/5",
     "free-indoor": "5/5",
     "free-next-week": "5/5",
@@ -35,17 +35,17 @@
     "holiday-weekend": "5/5",
     "valentines": "5/5",
     "follow-up-by-name": "5/5",
-    "follow-up-question": "4/5",
+    "follow-up-question": "5/5",
     "follow-up-day": "5/5"
   },
   "retried": 0,
-  "passAfterRetry": 79,
-  "passAfterRetryRate": 92.9,
+  "passAfterRetry": 82,
+  "passAfterRetryRate": 96.5,
   "perTaskAfterRetry": {
     "tomorrow-town": "5/5",
     "this-weekend": "5/5",
     "age-years": "5/5",
-    "rainy-indoor": "0/5",
+    "rainy-indoor": "2/5",
     "town-and-age": "5/5",
     "free-indoor": "5/5",
     "free-next-week": "5/5",
@@ -57,20 +57,20 @@
     "holiday-weekend": "5/5",
     "valentines": "5/5",
     "follow-up-by-name": "5/5",
-    "follow-up-question": "4/5",
+    "follow-up-question": "5/5",
     "follow-up-day": "5/5"
   },
-  "medianMs": 4491,
+  "medianMs": 11977,
   "failures": [
     {
       "run": 1,
       "task": "rainy-indoor",
       "outcome": "BAD_ARGS",
       "args": {
+        "end": "2026-12-20",
         "setting": "indoor",
         "kid_age_months": 20,
-        "start": "2026-12-19",
-        "end": "2026-12-20"
+        "start": "2026-12-19"
       },
       "reason": "end: expected \"2026-12-19\"",
       "executed": "ok",
@@ -81,10 +81,10 @@
       "task": "rainy-indoor",
       "outcome": "BAD_ARGS",
       "args": {
-        "setting": "indoor",
+        "end": "2026-12-20",
         "kid_age_months": 20,
-        "start": "2026-12-19",
-        "end": "2026-12-20"
+        "setting": "indoor",
+        "start": "2026-12-19"
       },
       "reason": "end: expected \"2026-12-19\"",
       "executed": "ok",
@@ -92,43 +92,6 @@
     },
     {
       "run": 3,
-      "task": "rainy-indoor",
-      "outcome": "BAD_ARGS",
-      "args": {
-        "start": "2026-12-19",
-        "end": "2026-12-20",
-        "kid_age_months": 20,
-        "setting": "indoor"
-      },
-      "reason": "end: expected \"2026-12-19\"",
-      "executed": "ok",
-      "retry": null
-    },
-    {
-      "run": 4,
-      "task": "rainy-indoor",
-      "outcome": "BAD_ARGS",
-      "args": {
-        "start": "2026-12-18",
-        "end": "2026-12-20",
-        "setting": "indoor",
-        "kid_age_months": 20
-      },
-      "reason": "start: expected \"2026-12-19\"",
-      "executed": "ok",
-      "retry": null
-    },
-    {
-      "run": 4,
-      "task": "follow-up-question",
-      "outcome": "NO_CALL",
-      "args": null,
-      "reason": null,
-      "executed": null,
-      "retry": null
-    },
-    {
-      "run": 5,
       "task": "rainy-indoor",
       "outcome": "BAD_ARGS",
       "args": {

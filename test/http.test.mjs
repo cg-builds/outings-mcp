@@ -66,7 +66,7 @@ test('MCP client lists both tools and calls them', async () => {
   }));
   const { tools } = await client.listTools();
   assert.deepEqual(tools.map((t) => t.name), ['outings_list_events', 'outings_get_event']);
-  assert.match(tools[0].description, /today is Friday 2026-12-18/i); // OUTINGS_TODAY pin
+  assert.match(tools[0].description, /today is Friday Dec 18 2026/i); // OUTINGS_TODAY pin
   const r = await client.callTool({ name: 'outings_list_events', arguments: { start: '2026-12-19', end: '2026-12-19', kid_age_months: 33 } });
   const out = JSON.parse(r.content[0].text);
   assert.equal(out.events[0].title, 'Toddler Storytime');

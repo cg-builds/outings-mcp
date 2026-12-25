@@ -47,7 +47,7 @@ function namedDays(year) {
     ["Mother's Day", nthWeekday(year, 5, SUN, 2)],
     ['Memorial Day weekend', ...longWeekend(nthWeekday(year, 5, MON, -1))],
     ["Father's Day", nthWeekday(year, 6, SUN, 3)],
-    ['July 4', ymd(year, 7, 4)],
+    ['Independence Day', ymd(year, 7, 4)],
     ['Labor Day weekend', ...longWeekend(nthWeekday(year, 9, MON, 1))],
     ['Halloween', ymd(year, 10, 31)],
     ['Thanksgiving', nthWeekday(year, 11, THU, 4)],
@@ -80,10 +80,34 @@ export function relativeRanges(day) {
   ];
 }
 
-const span = ([name, start, end]) => `${name} ${start === end ? start : `${start} to ${end}`}`;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-/** The date sentences for the list tool's description. */
+/**
+ * The date sentences for the list tool's description. Dates are written "Dec 19", with the year
+ * only where it changes ("Jan 1 2027"): a full YYYY-MM-DD costs qwen3 11 tokens, "Dec 19" costs 4.
+ */
 export function dateHints(day) {
+  let year = day.slice(0, 4);
+  const short = (d) => {
+    const text = `${MONTHS[Number(d.slice(5, 7)) - 1]} ${Number(d.slice(8))}`;
+    if (d.slice(0, 4) === year) return text;
+    year = d.slice(0, 4);
+    return `${text} ${year}`;
+  };
+  const span = ([name, start, end]) => {
+    if (start === end) return `${name} ${short(start)}`;
+    if (start.slice(0, 7) === end.slice(0, 7)) return `${name} ${short(start).replace(/^(\w+ \d+)/, `$1-${Number(end.slice(8))}`)}`;
+    return `${name} ${short(start)} to ${short(end)}`;
+  };
+  const head = `Today is ${weekdayName(day)} ${short(day)} ${year}`;
+  const relative = relativeRanges(day).map(span).join('; ');
+  // Weekday names for the next seven days, so "Monday" or "the day after Christmas" is copied too.
+  const week = Array.from({ length: 7 }, (_, i) => addDays(day, i + 1))
+    .map((d) => `${weekdayName(d).slice(0, 3)} ${short(d)}`).join(', ');
   const coming = upcomingNamedDays(day).map(span).join(', ');
-  return `Today is ${weekdayName(day)} ${day}; ${relativeRanges(day).map(span).join('; ')}.${coming ? ` Coming up: ${coming}.` : ''}`;
+  // A month already past this year means next year: "January 9" asked in December is 2027.
+  const month = Number(day.slice(5, 7));
+  const nextYear = Number(day.slice(0, 4)) + 1;
+  const yearRule = month === 1 ? '' : month === 2 ? ` Jan dates are ${nextYear}.` : ` Jan to ${MONTHS[month - 2]} dates are ${nextYear}.`;
+  return `${head}; ${relative}. Next days: ${week}.${yearRule}${coming ? ` Coming up: ${coming}.` : ''}`;
 }

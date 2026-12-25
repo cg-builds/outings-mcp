@@ -28,9 +28,9 @@ test('tool schemas are flat, closed and carry a town enum from the data', () => 
   }
   assert.ok(getTool.description.length < 120);
   // The list description grows with the date hints but stays small.
-  assert.ok(listTool.description.length < 520, String(listTool.description.length));
+  assert.ok(listTool.description.length < 650, String(listTool.description.length));
   assert.deepEqual(listTool.inputSchema.properties.town.enum, ['Hyde Park', 'Kingston', 'Rhinebeck']);
-  assert.match(listTool.description, /today is Friday 2026-12-18/i);
+  assert.match(listTool.description, /today is Friday Dec 18 2026/i);
   // Every optional filter says when to set it, so small models leave it out otherwise.
   const { properties, required } = listTool.inputSchema;
   for (const [key, p] of Object.entries(properties)) {
@@ -62,12 +62,24 @@ test('date hints: relative ranges and named days from today', () => {
   assert.deepEqual(later('2027-01-01').Thanksgiving, ['2027-11-25', '2027-11-25']);
   assert.deepEqual(later('2028-01-01').Easter, ['2028-04-16', '2028-04-16']);
   // A long weekend still listed on its Monday.
-  assert.ok(dateHints('2027-01-18').includes('MLK weekend 2027-01-16 to 2027-01-18'));
+  assert.ok(dateHints('2027-01-18').includes('MLK weekend Jan 16-18'));
+  assert.match(dateHints('2027-02-26'), /\. Jan dates are 2028\./);
+  assert.doesNotMatch(dateHints('2027-01-10'), /dates are/);
+  // The next seven days by weekday name, so "Monday" is copied, not counted.
+  assert.match(dateHints('2026-12-18'), /Next days: Sat Dec 19, Sun Dec 20, Mon Dec 21, Tue Dec 22, Wed Dec 23, Thu Dec 24, Fri Dec 25\./);
+  // Short dates carry the year only where it changes, both ways.
+  assert.equal(
+    dateHints('2026-12-27'),
+    "Today is Sunday Dec 27 2026; tomorrow Dec 28; this weekend Dec 27; next week Dec 28 to Jan 3 2027. "
+      + "Next days: Mon Dec 28 2026, Tue Dec 29, Wed Dec 30, Thu Dec 31, Fri Jan 1 2027, Sat Jan 2, Sun Jan 3. "
+      + "Jan to Nov dates are 2027. Coming up: New Year's Eve Dec 31 2026, New Year's Day Jan 1 2027, MLK weekend Jan 16-18, "
+      + "Presidents' Day weekend Feb 13-15, Valentine's Day Feb 14.",
+  );
 });
 
 test('today in the description follows the clock', () => {
   const [listTool] = toolDefinitions(db, TZ, new Date('2027-01-04T03:00:00Z')); // 22:00 Jan 3 in New York
-  assert.match(listTool.description, /today is Sunday 2027-01-03/i);
+  assert.match(listTool.description, /today is Sunday Jan 3 2027/i);
 });
 
 test('local day bounds follow New York time, not UTC', () => {

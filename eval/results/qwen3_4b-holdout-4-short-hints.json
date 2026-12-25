@@ -1,0 +1,168 @@
+{
+  "label": "qwen3:4b, short hints + year rule, not kept",
+  "model": "qwen3:4b",
+  "taskSet": "holdout",
+  "temperature": 0.6,
+  "runs": 5,
+  "tasks": 10,
+  "today": "2026-12-18",
+  "ranAt": "2026-12-25T05:52:42.796Z",
+  "toolTokens": 523,
+  "total": 50,
+  "passRate": 82,
+  "validCallRate": 100,
+  "outcomes": {
+    "PASS": 41,
+    "WRONG_TOOL": 0,
+    "BAD_ARGS": 9,
+    "LEAKED": 0,
+    "NO_CALL": 0,
+    "ERROR": 0
+  },
+  "perTask": {
+    "sunday": "5/5",
+    "day-after-christmas": "5/5",
+    "indoor-on-date": "5/5",
+    "free-new-years-day": "5/5",
+    "between-holidays": "3/5",
+    "january-2nd-town": "5/5",
+    "first-weekend-january": "1/5",
+    "outdoor-february": "5/5",
+    "monday-twins": "2/5",
+    "follow-up-cost": "5/5"
+  },
+  "retried": 0,
+  "passAfterRetry": 41,
+  "passAfterRetryRate": 82,
+  "perTaskAfterRetry": {
+    "sunday": "5/5",
+    "day-after-christmas": "5/5",
+    "indoor-on-date": "5/5",
+    "free-new-years-day": "5/5",
+    "between-holidays": "3/5",
+    "january-2nd-town": "5/5",
+    "first-weekend-january": "1/5",
+    "outdoor-february": "5/5",
+    "monday-twins": "2/5",
+    "follow-up-cost": "5/5"
+  },
+  "medianMs": 6356,
+  "failures": [
+    {
+      "run": 1,
+      "task": "first-weekend-january",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2027-01-07",
+        "end": "2027-01-08"
+      },
+      "reason": "start: expected \"2027-01-02\"",
+      "executed": "ok",
+      "retry": null
+    },
+    {
+      "run": 1,
+      "task": "monday-twins",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "end": "2026-12-20",
+        "setting": "indoor",
+        "kid_age_months": 48,
+        "start": "2026-12-20"
+      },
+      "reason": "start: expected \"2026-12-21\"",
+      "executed": "ok",
+      "retry": null
+    },
+    {
+      "run": 2,
+      "task": "between-holidays",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-24",
+        "end": "2027-01-01",
+        "kid_age_months": 84
+      },
+      "reason": "start: should match /^2026-12-(25|26)$/",
+      "executed": "ok",
+      "retry": null
+    },
+    {
+      "run": 2,
+      "task": "first-weekend-january",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "end": "2027-01-02",
+        "start": "2027-01-01"
+      },
+      "reason": "start: expected \"2027-01-02\"",
+      "executed": "ok",
+      "retry": null
+    },
+    {
+      "run": 2,
+      "task": "monday-twins",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "end": "2026-12-20",
+        "setting": "indoor",
+        "kid_age_months": 48,
+        "start": "2026-12-20"
+      },
+      "reason": "start: expected \"2026-12-21\"",
+      "executed": "ok",
+      "retry": null
+    },
+    {
+      "run": 3,
+      "task": "between-holidays",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-24",
+        "end": "2026-12-31",
+        "kid_age_months": 84
+      },
+      "reason": "start: should match /^2026-12-(25|26)$/",
+      "executed": "ok",
+      "retry": null
+    },
+    {
+      "run": 3,
+      "task": "monday-twins",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-20",
+        "end": "2026-12-20",
+        "kid_age_months": 48,
+        "setting": "indoor"
+      },
+      "reason": "start: expected \"2026-12-21\"",
+      "executed": "ok",
+      "retry": null
+    },
+    {
+      "run": 4,
+      "task": "first-weekend-january",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2027-01-01",
+        "end": "2027-01-02"
+      },
+      "reason": "start: expected \"2027-01-02\"",
+      "executed": "ok",
+      "retry": null
+    },
+    {
+      "run": 5,
+      "task": "first-weekend-january",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2027-01-07",
+        "end": "2027-01-08"
+      },
+      "reason": "start: expected \"2027-01-02\"",
+      "executed": "ok",
+      "retry": null
+    }
+  ]
+}

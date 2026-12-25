@@ -12,7 +12,7 @@ It exposes two tools and nothing else:
 | `outings_list_events` | Up to 10 events between two dates, best age fit first. Optional filters: child's age in months, town, indoor or outdoor, free only. |
 | `outings_get_event` | Full details of one event (address, cost, ages, registration link, source) by the id the list returned. |
 
-Both tool definitions together cost **610 prompt tokens** (measured with qwen3:4b), so they fit
+Both tool definitions together cost **568 prompt tokens** (measured with qwen3:4b), so they fit
 comfortably in a small local model's context next to a real conversation. Most of that is a
 short calendar in the list tool's description (see the eval below for why it is there).
 
@@ -90,23 +90,34 @@ with a tool-call eval in [`eval/`](eval):
 to is pinned to the same day with `OUTINGS_TODAY`, so the dates in the tool description and the
 past-date check agree with the prompt. Tasks and scorer are the same in every run.
 
-**Main set, 17 tasks (85 calls)**
+What the score counts: each task is one question, asked 5 times, and each time **only the
+model's first tool call** is scored, so the main set is 17 questions x 5 = 85 scored calls and the
+held-out set is 10 x 5 = 50. "Strictly correct" means right tool, valid arguments, right dates and
+no filter the user did not ask for.
+
+**Main set, 17 questions (85 scored first calls)**
 
 | Schema | Strictly correct | Unasked filters | Calls executed | Tools, tokens | Median time |
 |---|---|---|---|---|---|
 | Original (2026-12-18) | 34/85 (40%) | 30 calls | 97.6% | 381 | 10.5 s |
 | Step 1: filter rules | 62/85 (72.9%) | 0 | 89.4% | 402 | 7.0 s |
-| **Step 2: date hints (deployed)** | **79/85 (92.9%)** | 0 | 98.8% | 610 | 4.5 s |
+| Step 2: date hints | 79/85 (92.9%) | 0 | 98.8% | 610 | 4.5 s |
+| Step 3a: short hints, year rule (not kept) | 83/85 (97.6%) | 1 call | 98.8% | 523 | 4.4 s |
+| **Step 3b: 3a plus the next 7 days (deployed)** | **82/85 (96.5%)** | **0** | 100% | 568 | 12.0 s* |
 
-**Held-out set, 10 tasks (50 calls)**
+**Held-out set, 10 questions (50 scored first calls)**
 
 | Schema | Strictly correct | After one retry |
 |---|---|---|
 | Step 1: filter rules | 31/50 (62%) | 41/50 (82%) |
-| **Step 2: date hints (deployed)** | **36/50 (72%)** | 41/50 (82%) |
+| Step 2: date hints | 36/50 (72%) | 41/50 (82%) |
+| Step 3a: short hints, year rule (not kept) | 41/50 (82%) | 41/50 (82%) |
+| **Step 3b: 3a plus the next 7 days (deployed)** | **45/50 (90%)** | 45/50 (90%) |
 
 (381 is the original schema measured the same way on 2026-12-22; its 2026-12-18 run logged 376
-because the town list was shorter then.)
+because the town list was shorter then. *Step 3b's runs were slower because the desktop was
+busier that night (18.9 s median on the held-out set against 6.4 s for 3a an hour earlier). Time is
+not comparable across those two rows; the scores are.)
 
 **Step 1, filter rules.** Small models fill in every optional field they see. Each optional
 parameter now says when to set it ("Only if the user names a town.", "Child's age in months,
@@ -120,37 +131,45 @@ user asked about" scored 60/85 and put January dates back in 2026, so "today or 
 **Step 2, date hints.** What was left was date arithmetic: "next week", MLK weekend, a day stretched
 into a range. A 4B model is bad at working out dates and good at copying them, so the server now
 works them out and lists them in the description every time tools are listed
-([`src/calendar.mjs`](src/calendar.mjs)):
+([`src/calendar.mjs`](src/calendar.mjs)). Named days are the US holidays families plan around
+(Easter, Mother's Day, Memorial Day weekend, Halloween, Thanksgiving and others) that fall in the
+next 60 days, computed from rules with no date library. "Next week", MLK weekend and Valentine's
+Day went from 0/5 to 5/5. Left over: "It's supposed to rain tomorrow" read as the whole weekend
+(0/5), and on the held-out set, years left off unnamed dates ("February 20" in 2026) and "Monday".
 
-> Today is Friday 2026-12-18; tomorrow 2026-12-19; this weekend 2026-12-19 to 2026-12-20; next
-> week 2026-12-21 to 2026-12-27. Coming up: Christmas Eve 2026-12-24, Christmas 2026-12-25, New
-> Year's Eve 2026-12-31, New Year's Day 2027-01-01, MLK weekend 2027-01-16 to 2027-01-18,
-> Presidents' Day weekend 2027-02-13 to 2027-02-15, Valentine's Day 2027-02-14. For one day, use
-> the same start and end.
+**Step 3, shorter hints, a year rule, the next seven days.** The deployed description now reads:
 
-Named days are the US holidays families plan around (Easter, Mother's Day, Memorial Day weekend,
-Halloween, Thanksgiving and others) that fall in the next 60 days, computed from rules with no
-date library.
+> Today is Friday Dec 18 2026; tomorrow Dec 19; this weekend Dec 19-20; next week Dec 21-27. Next
+> days: Sat Dec 19, Sun Dec 20, Mon Dec 21, Tue Dec 22, Wed Dec 23, Thu Dec 24, Fri Dec 25. Jan to
+> Nov dates are 2027. Coming up: Christmas Eve Dec 24, Christmas Dec 25, New Year's Eve Dec 31,
+> New Year's Day Jan 1 2027, MLK weekend Jan 16-18, Presidents' Day weekend Feb 13-15, Valentine's
+> Day Feb 14. For one day, like tomorrow or a holiday, start and end are that day.
 
-What the numbers say:
+- **Short dates.** "Dec 19" costs qwen3 4 tokens where "2026-12-19" costs 11, so the year is written
+  only where it changes. That alone took the tools from 610 to 523 tokens.
+- **Year rule.** "Jan to Nov dates are 2027." Years left off a date, the most common held-out
+  mistake (5 calls in step 2), went to 0 in both step 3 runs.
+- **One day is one day.** "For one day, like tomorrow or a holiday, start and end are that day."
+  replaced "For one day, use the same start and end." "Rain tomorrow" went from 0/5 to 4/5 in 3a,
+  which made all three changes at once, so the gain is not pinned on one of them.
+- **The next seven days by name** (3b, +45 tokens) took "Monday" on the held-out set from 2/5 in 3a (3/5 in step 2) to 5/5.
 
-- **On the main set, 15 of 17 tasks are now 5/5.** "Next week", MLK weekend and Valentine's Day
-  went from 0/5 to 5/5. The misses left are "It's supposed to rain tomorrow. Any indoor things?"
-  read as the whole weekend (0/5; tomorrow is Saturday) and one answer with no tool call.
-- **The held-out gain is real but smaller**, 62% to 72%, because the hints name exactly the phrases
-  the main set uses. Unnamed dates still slip: "February 20" and "January 2nd" put in 2026 (5
-  calls), "first weekend of January" read as Jan 1 to 2 (4), "Monday" read as Sunday (2), and
-  "between Christmas and New Year's" started on Christmas Eve (3).
-- **The retry closes most of the year mistakes.** The server refuses a past date with the right
-  year, and the model takes it on the second try, which is why both held-out rows reach 82%.
-- **The cost is tokens.** A full YYYY-MM-DD costs qwen3 11 tokens, so the calendar is about 210 of
-  the 610. A shorter form is measured below.
+Why 3b is deployed and not 3a: 3a scored one call higher on the main set (83 against 82), but one
+of its calls invented a town (`Poughkeepsie` for "rain tomorrow"), and zero unasked filters is the
+rule this server holds itself to. 3b had none on either set, I picked it on the main set before its
+held-out run finished, and it still costs 42 tokens less than step 2. One caveat: the year rule and the
+seven-day list were written after reading step 2's held-out failures, so step 3's held-out gain
+is less independent than step 2's was.
 
-**Next, not deployed yet:** writing the hint dates as "Dec 19", with the year only where it changes,
-brings the tools to 523 tokens, and adds "Jan to Nov dates are 2027." for the held-out year
-mistakes. It passed 66 of 68 calls in the four runs that finished before the eval machine went
-offline (step 2 passed 63 of the same 68), so it is not counted here until a full run. Its year rule
-was written after reading the held-out failures, so its held-out score will be less independent.
+**What still misses (deployed, first call):**
+
+- Main set, 3 of 85: "It's supposed to rain tomorrow. Any indoor things for a 20 month old?" still
+  ends on Sunday in 3 of 5 runs (2/5; it was 4/5 in 3a). Tomorrow is Saturday, and the model reads
+  rain plus Saturday as the weekend.
+- Held-out set, 5 of 50: "the first weekend of January" (1/5) comes back as Jan 1 to 2 or Jan 7 to 8,
+  not Jan 2 to 3. "Between Christmas and New Year's" started on Christmas Eve once (4/5).
+- The retry adds nothing now: the misses left are calls the server accepts, so there is no error
+  to correct.
 
 `npm run report` prints these tables, per task and per failure pattern, from the summaries in
 [`eval/results/`](eval/results); the full per-run logs stay local.

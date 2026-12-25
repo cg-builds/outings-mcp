@@ -27,7 +27,7 @@ export function toolDefinitions(db, timeZone, now = new Date()) {
     {
       name: 'outings_list_events',
       title: 'List kids events',
-      description: `List up to 10 kids events between two dates. ${dateHints(day)} For one day, use the same start and end. Set a filter only if the user asks for it.`,
+      description: `List up to 10 kids events between two dates. ${dateHints(day)} For one day, like tomorrow or a holiday, start and end are that day. Set a filter only if the user asks for it.`,
       inputSchema: {
         type: 'object',
         properties: {
