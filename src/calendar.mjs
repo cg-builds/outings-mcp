@@ -53,6 +53,8 @@ function namedDays(year) {
     ['Thanksgiving', nthWeekday(year, 11, THU, 4)],
     ['Christmas Eve', ymd(year, 12, 24)],
     ['Christmas', ymd(year, 12, 25)],
+    // "Between Christmas and New Year's" is the days after Christmas, not Christmas Eve.
+    ["between Christmas and New Year's", ymd(year, 12, 26), ymd(year, 12, 31)],
     ["New Year's Eve", ymd(year, 12, 31)],
   ].map(([name, start, end]) => [name, start, end ?? start]);
 }
@@ -63,12 +65,20 @@ export function upcomingNamedDays(day, withinDays = 60) {
   const last = addDays(day, withinDays);
   return [...namedDays(year), ...namedDays(year + 1)]
     .filter(([, start, end]) => end >= day && start <= last)
+    // Once it has started, the Christmas-to-New-Year span runs from today: an earlier start is refused.
+    .map(([name, start, end]) => (name.startsWith('between Christmas') && start < day ? [name, day, end] : [name, start, end]))
     .sort((a, b) => (a[1] < b[1] ? -1 : 1));
 }
+
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 /** Relative ranges as [name, start, end]. A week runs Monday to Sunday. */
 export function relativeRanges(day) {
   const wd = weekdayIndex(day);
+  // The first Saturday and Sunday of next month, so "the first weekend of January" is copied.
+  const y = Number(day.slice(0, 4)), m = Number(day.slice(5, 7));
+  const [ny, nm] = m === 12 ? [y + 1, 1] : [y, m + 1];
+  const firstSaturday = nthWeekday(ny, nm, 6, 1);
   const saturday = wd === 0 ? addDays(day, -1) : addDays(day, 6 - wd);
   const sunday = addDays(saturday, 1);
   const nextMonday = addDays(day, ((8 - wd) % 7) || 7);
@@ -77,6 +87,7 @@ export function relativeRanges(day) {
     // On a Sunday "this weekend" is just today.
     ['this weekend', wd === 0 ? day : saturday, sunday],
     ['next week', nextMonday, addDays(nextMonday, 6)],
+    [`first weekend of ${MONTH_NAMES[nm - 1]}`, firstSaturday, addDays(firstSaturday, 1)],
   ];
 }
 
@@ -100,7 +111,8 @@ export function dateHints(day) {
     return `${name} ${short(start)} to ${short(end)}`;
   };
   const head = `Today is ${weekdayName(day)} ${short(day)} ${year}`;
-  const relative = relativeRanges(day).map(span).join('; ');
+  // "only" keeps a rainy "tomorrow" that falls on a Saturday from growing into the weekend.
+  const relative = relativeRanges(day).map((r) => (r[0] === 'tomorrow' ? `${span(r)} only` : span(r))).join('; ');
   // Weekday names for the next seven days, so "Monday" or "the day after Christmas" is copied too.
   const week = Array.from({ length: 7 }, (_, i) => addDays(day, i + 1))
     .map((d) => `${weekdayName(d).slice(0, 3)} ${short(d)}`).join(', ');

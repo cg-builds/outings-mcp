@@ -50,11 +50,19 @@ test('date hints: relative ranges and named days from today', () => {
   assert.deepEqual(range('2026-12-20', 'next week'), ['2026-12-21', '2026-12-27']);
   // A Monday: next week is seven days on, not today.
   assert.deepEqual(range('2026-12-21', 'next week'), ['2026-12-28', '2027-01-03']);
+  // The first weekend of next month: Jan 1 2027 is a Friday, so it is Jan 2-3, not Jan 1-2.
+  assert.deepEqual(range('2026-12-18', 'first weekend of January'), ['2027-01-02', '2027-01-03']);
+  // A month that starts on a Saturday, and one that starts on a Sunday (its first Saturday is the 7th).
+  assert.deepEqual(range('2027-04-10', 'first weekend of May'), ['2027-05-01', '2027-05-02']);
+  assert.deepEqual(range('2027-07-10', 'first weekend of August'), ['2027-08-07', '2027-08-08']);
 
   const named = Object.fromEntries(upcomingNamedDays('2026-12-18').map(([n, a, b]) => [n, [a, b]]));
   assert.deepEqual(named['MLK weekend'], ['2027-01-16', '2027-01-18']);
   assert.deepEqual(named["Valentine's Day"], ['2027-02-14', '2027-02-14']);
   assert.deepEqual(named["New Year's Eve"], ['2026-12-31', '2026-12-31']);
+  assert.deepEqual(named["between Christmas and New Year's"], ['2026-12-26', '2026-12-31']);
+  assert.deepEqual(Object.fromEntries(upcomingNamedDays('2026-12-29').map(([n, a, b]) => [n, [a, b]]))["between Christmas and New Year's"], ['2026-12-29', '2026-12-31']);
+  assert.match(dateHints('2026-12-18'), /tomorrow Dec 19 only; this weekend Dec 19-20/);
   assert.equal(named.Easter, undefined, 'more than 60 days out');
   const later = (day) => Object.fromEntries(upcomingNamedDays(day, 366).map(([n, a, b]) => [n, [a, b]]));
   assert.deepEqual(later('2027-01-01').Easter, ['2027-03-28', '2027-03-28']);
@@ -66,13 +74,13 @@ test('date hints: relative ranges and named days from today', () => {
   assert.match(dateHints('2027-02-26'), /\. Jan dates are 2028\./);
   assert.doesNotMatch(dateHints('2027-01-10'), /dates are/);
   // The next seven days by weekday name, so "Monday" is copied, not counted.
-  assert.match(dateHints('2026-12-18'), /Next days: Sat Dec 19, Sun Dec 20, Mon Dec 21, Tue Dec 22, Wed Dec 23, Thu Dec 24, Fri Dec 25\./);
+  assert.match(dateHints('2026-12-18'), /Next days: Sat Dec 19 2026, Sun Dec 20, Mon Dec 21, Tue Dec 22, Wed Dec 23, Thu Dec 24, Fri Dec 25\./);
   // Short dates carry the year only where it changes, both ways.
   assert.equal(
     dateHints('2026-12-27'),
-    "Today is Sunday Dec 27 2026; tomorrow Dec 28; this weekend Dec 27; next week Dec 28 to Jan 3 2027. "
+    "Today is Sunday Dec 27 2026; tomorrow Dec 28 only; this weekend Dec 27; next week Dec 28 to Jan 3 2027; first weekend of January Jan 2-3. "
       + "Next days: Mon Dec 28 2026, Tue Dec 29, Wed Dec 30, Thu Dec 31, Fri Jan 1 2027, Sat Jan 2, Sun Jan 3. "
-      + "Jan to Nov dates are 2027. Coming up: New Year's Eve Dec 31 2026, New Year's Day Jan 1 2027, MLK weekend Jan 16-18, "
+      + "Jan to Nov dates are 2027. Coming up: between Christmas and New Year's Dec 27-31 2026, New Year's Eve Dec 31, New Year's Day Jan 1 2027, MLK weekend Jan 16-18, "
       + "Presidents' Day weekend Feb 13-15, Valentine's Day Feb 14.",
   );
 });

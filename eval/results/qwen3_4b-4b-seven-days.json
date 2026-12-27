@@ -1,0 +1,108 @@
+{
+  "label": "qwen3:4b, step 3b: short hints + year rule + next 7 days (replaced)",
+  "model": "qwen3:4b",
+  "taskSet": "tasks",
+  "temperature": 0.6,
+  "runs": 5,
+  "tasks": 17,
+  "today": "2026-12-18",
+  "ranAt": "2026-12-25T06:11:00.420Z",
+  "toolTokens": 568,
+  "total": 85,
+  "passRate": 96.5,
+  "validCallRate": 100,
+  "outcomes": {
+    "PASS": 82,
+    "WRONG_TOOL": 0,
+    "BAD_ARGS": 3,
+    "LEAKED": 0,
+    "NO_CALL": 0,
+    "ERROR": 0
+  },
+  "perTask": {
+    "tomorrow-town": "5/5",
+    "this-weekend": "5/5",
+    "age-years": "5/5",
+    "rainy-indoor": "2/5",
+    "town-and-age": "5/5",
+    "free-indoor": "5/5",
+    "free-next-week": "5/5",
+    "christmas-eve": "5/5",
+    "new-years-eve": "5/5",
+    "rest-of-month": "5/5",
+    "next-year-date": "5/5",
+    "baby-week": "5/5",
+    "holiday-weekend": "5/5",
+    "valentines": "5/5",
+    "follow-up-by-name": "5/5",
+    "follow-up-question": "5/5",
+    "follow-up-day": "5/5"
+  },
+  "retried": 0,
+  "passAfterRetry": 82,
+  "passAfterRetryRate": 96.5,
+  "perTaskAfterRetry": {
+    "tomorrow-town": "5/5",
+    "this-weekend": "5/5",
+    "age-years": "5/5",
+    "rainy-indoor": "2/5",
+    "town-and-age": "5/5",
+    "free-indoor": "5/5",
+    "free-next-week": "5/5",
+    "christmas-eve": "5/5",
+    "new-years-eve": "5/5",
+    "rest-of-month": "5/5",
+    "next-year-date": "5/5",
+    "baby-week": "5/5",
+    "holiday-weekend": "5/5",
+    "valentines": "5/5",
+    "follow-up-by-name": "5/5",
+    "follow-up-question": "5/5",
+    "follow-up-day": "5/5"
+  },
+  "medianMs": 11977,
+  "failures": [
+    {
+      "run": 1,
+      "task": "rainy-indoor",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "end": "2026-12-20",
+        "setting": "indoor",
+        "kid_age_months": 20,
+        "start": "2026-12-19"
+      },
+      "reason": "end: expected \"2026-12-19\"",
+      "executed": "ok",
+      "retry": null
+    },
+    {
+      "run": 2,
+      "task": "rainy-indoor",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "end": "2026-12-20",
+        "kid_age_months": 20,
+        "setting": "indoor",
+        "start": "2026-12-19"
+      },
+      "reason": "end: expected \"2026-12-19\"",
+      "executed": "ok",
+      "retry": null
+    },
+    {
+      "run": 3,
+      "task": "rainy-indoor",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-19",
+        "end": "2026-12-20",
+        "setting": "indoor",
+        "kid_age_months": 20
+      },
+      "reason": "end: expected \"2026-12-19\"",
+      "executed": "ok",
+      "retry": null
+    }
+  ]
+}

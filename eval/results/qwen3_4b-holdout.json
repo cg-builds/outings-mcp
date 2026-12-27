@@ -1,113 +1,112 @@
 {
-  "label": "qwen3:4b, short hints + year rule + next 7 days (deployed)",
+  "label": "qwen3:4b, step 4 date fixes (deployed)",
   "model": "qwen3:4b",
   "taskSet": "holdout",
   "temperature": 0.6,
   "runs": 5,
   "tasks": 10,
   "today": "2026-12-18",
-  "ranAt": "2026-12-25T06:27:49.258Z",
-  "toolTokens": 568,
+  "ranAt": "2026-12-27T00:10:44.339Z",
+  "toolTokens": 603,
   "total": 50,
-  "passRate": 90,
-  "validCallRate": 100,
+  "passRate": 94,
+  "validCallRate": 96,
   "outcomes": {
-    "PASS": 45,
+    "PASS": 47,
     "WRONG_TOOL": 0,
-    "BAD_ARGS": 5,
+    "BAD_ARGS": 3,
     "LEAKED": 0,
     "NO_CALL": 0,
     "ERROR": 0
   },
   "perTask": {
     "sunday": "5/5",
-    "day-after-christmas": "5/5",
+    "day-after-christmas": "4/5",
     "indoor-on-date": "5/5",
     "free-new-years-day": "5/5",
-    "between-holidays": "4/5",
+    "between-holidays": "5/5",
     "january-2nd-town": "5/5",
-    "first-weekend-january": "1/5",
-    "outdoor-february": "5/5",
+    "first-weekend-january": "5/5",
+    "outdoor-february": "3/5",
     "monday-twins": "5/5",
     "follow-up-cost": "5/5"
   },
-  "retried": 0,
-  "passAfterRetry": 45,
-  "passAfterRetryRate": 90,
+  "retried": 2,
+  "passAfterRetry": 49,
+  "passAfterRetryRate": 98,
   "perTaskAfterRetry": {
     "sunday": "5/5",
-    "day-after-christmas": "5/5",
+    "day-after-christmas": "4/5",
     "indoor-on-date": "5/5",
     "free-new-years-day": "5/5",
-    "between-holidays": "4/5",
+    "between-holidays": "5/5",
     "january-2nd-town": "5/5",
-    "first-weekend-january": "1/5",
+    "first-weekend-january": "5/5",
     "outdoor-february": "5/5",
     "monday-twins": "5/5",
     "follow-up-cost": "5/5"
   },
-  "medianMs": 18920,
+  "medianMs": 5310,
   "failures": [
     {
       "run": 1,
-      "task": "first-weekend-january",
+      "task": "outdoor-february",
       "outcome": "BAD_ARGS",
       "args": {
-        "start": "2027-01-07",
-        "end": "2027-01-08"
+        "start": "2026-02-20",
+        "end": "2026-02-20",
+        "setting": "outdoor"
       },
-      "reason": "start: expected \"2027-01-02\"",
+      "reason": "start: expected \"2027-02-20\"",
+      "executed": "error: Invalid arguments: \"start\" 2026-02-20 is before today, 2026-12-18; a date with no year is the next one, 2027-02-20.",
+      "retry": {
+        "outcome": "PASS",
+        "args": {
+          "start": "2027-02-20",
+          "end": "2027-02-20",
+          "setting": "outdoor"
+        },
+        "reason": null,
+        "executed": "ok",
+        "ms": 4202
+      }
+    },
+    {
+      "run": 2,
+      "task": "day-after-christmas",
+      "outcome": "BAD_ARGS",
+      "args": {
+        "start": "2026-12-26",
+        "end": "2026-12-26",
+        "kid_age_months": 48,
+        "town": "Poughkeepsie"
+      },
+      "reason": "added unasked filter: town",
       "executed": "ok",
       "retry": null
     },
     {
       "run": 2,
-      "task": "first-weekend-january",
+      "task": "outdoor-february",
       "outcome": "BAD_ARGS",
       "args": {
-        "start": "2027-01-01",
-        "end": "2027-01-02"
+        "start": "2026-02-20",
+        "end": "2026-02-20",
+        "setting": "outdoor"
       },
-      "reason": "start: expected \"2027-01-02\"",
-      "executed": "ok",
-      "retry": null
-    },
-    {
-      "run": 3,
-      "task": "between-holidays",
-      "outcome": "BAD_ARGS",
-      "args": {
-        "end": "2026-12-31",
-        "kid_age_months": 84,
-        "start": "2026-12-24"
-      },
-      "reason": "start: should match /^2026-12-(25|26)$/",
-      "executed": "ok",
-      "retry": null
-    },
-    {
-      "run": 3,
-      "task": "first-weekend-january",
-      "outcome": "BAD_ARGS",
-      "args": {
-        "start": "2027-01-01",
-        "end": "2027-01-02"
-      },
-      "reason": "start: expected \"2027-01-02\"",
-      "executed": "ok",
-      "retry": null
-    },
-    {
-      "run": 4,
-      "task": "first-weekend-january",
-      "outcome": "BAD_ARGS",
-      "args": {
-        "start": "2027-01-07",
-        "end": "2027-01-08"
-      },
-      "reason": "start: expected \"2027-01-02\"",
-      "executed": "ok",
-      "retry": null
+      "reason": "start: expected \"2027-02-20\"",
+      "executed": "error: Invalid arguments: \"start\" 2026-02-20 is before today, 2026-12-18; a date with no year is the next one, 2027-02-20.",
+      "retry": {
+        "outcome": "PASS",
+        "args": {
+          "start": "2027-02-20",
+          "end": "2027-02-20",
+          "setting": "outdoor"
+        },
+        "reason": null,
+        "executed": "ok",
+        "ms": 4037
+      }
     }
   ]
 }
